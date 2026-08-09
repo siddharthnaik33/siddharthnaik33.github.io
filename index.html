@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banoth Siddhu — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --paper-raised:#FBFAF6;
+    --ink:#1B2430;
+    --ink-soft:#4A5262;
+    --navy:#1E3A5F;
+    --teal:#186B78;
+    --amber:#D98E2B;
+    --line:#D8D3C4;
+    --line-soft:#E7E3D6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(27,36,48,0.06) 1px, transparent 0) 0 0/28px 28px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal);color:var(--paper);}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal); outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,238,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem;
+    letter-spacing:-0.01em;
+  }
+  .brand .dot{color:var(--teal);}
+  .navlinks{display:flex; gap:26px; font-size:0.9rem;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  .navlinks a:hover{color:var(--navy);}
+  .navlinks{display:none;}
+  @media (min-width:640px){ .navlinks{display:flex;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-180px; right:-160px;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(24,107,120,0.10) 0%, rgba(24,107,120,0) 68%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    bottom:-220px; left:-140px;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(217,142,43,0.07) 0%, rgba(217,142,43,0) 70%);
+    pointer-events:none;
+  }
+  .hero .wrap{ position:relative; z-index:1; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--teal);
+    letter-spacing:0.04em;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+    opacity:0;
+    animation:rise .6s ease forwards;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 3px rgba(24,107,120,0.15);
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.3rem, 6vw, 3.6rem);
+    letter-spacing:-0.02em;
+    line-height:1.04;
+    max-width:12ch;
+    opacity:0;
+    animation:rise .6s ease .1s forwards;
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:52ch;
+    opacity:0;
+    animation:rise .6s ease .2s forwards;
+  }
+  .hero-sub b{color:var(--ink); font-weight:600;}
+  @keyframes rise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero-actions{
+    margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;
+    opacity:0; animation:rise .6s ease .3s forwards;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.85rem;
+    padding:11px 18px;
+    border-radius:3px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--navy), #142943);
+    color:var(--paper-raised);
+    box-shadow:0 4px 12px -4px rgba(30,58,95,0.35);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 20px -6px rgba(30,58,95,0.4); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--navy); transform:translateY(-2px); }
+
+  /* query bar — signature element preview */
+  .query-preview{
+    margin-top:52px;
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    border-radius:6px;
+    overflow:hidden;
+    opacity:0; animation:rise .6s ease .4s forwards;
+  }
+  .query-bar{
+    display:flex; align-items:center; gap:10px;
+    padding:13px 16px; border-bottom:1px solid var(--line-soft);
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--ink-soft);
+  }
+  .query-bar .prompt{color:var(--teal);}
+  .query-results{ padding:14px 16px; display:flex; flex-direction:column; gap:8px;}
+  .query-row{
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--ink-soft);
+  }
+  .query-row .score{color:var(--teal); flex-shrink:0;}
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line); scroll-margin-top:76px;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:34px;
+    position:relative; padding-bottom:16px;
+  }
+  .sec-head::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:52px; height:3px; border-radius:2px;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+  }
+  .sec-head .idx{ font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--teal); }
+  .sec-head h2{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:1.5rem; letter-spacing:-0.01em;
+  }
+  .sec-lead{ color:var(--ink-soft); max-width:60ch; margin-bottom:32px; font-size:0.98rem;}
+
+  /* ---------- SKILLS (stack) ---------- */
+  .stack-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  }
+  .stack-cell{ background:var(--paper-raised); padding:20px; transition:background .15s ease; position:relative;}
+  .stack-cell:hover{ background:#fff; }
+  .stack-cell::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--teal), transparent);
+    opacity:0; transition:opacity .15s ease;
+  }
+  .stack-cell:hover::before{ opacity:1; }
+  .stack-cell .label{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--teal);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block;
+  }
+  .stack-cell .items{ font-size:0.92rem; color:var(--ink-soft); line-height:1.7;}
+
+  /* ---------- PROJECTS (retrieved-card metaphor) ---------- */
+  .project-card{
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    border-radius:6px;
+    padding:26px 26px 24px 24px;
+    margin-bottom:18px;
+    border-left:3px solid var(--line);
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .project-card:hover{
+    border-color:var(--line);
+    border-left-color:var(--teal);
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px -12px rgba(27,36,48,0.16);
+  }
+  .project-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .project-title{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.15rem; }
+  .project-score{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    color:var(--teal); background:rgba(24,107,120,0.08);
+    padding:4px 9px; border-radius:20px; white-space:nowrap;
+  }
+  .project-desc{ margin-top:10px; color:var(--ink-soft); font-size:0.95rem; max-width:64ch;}
+  .tag-row{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    border:1px solid var(--line); padding:4px 9px; border-radius:4px; color:var(--ink-soft);
+  }
+  .project-status{
+    margin-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--amber);
+  }
+
+  /* ---------- EXPERIENCE (timeline, legit sequence) ---------- */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(180deg, var(--teal), var(--line) 70%);
+  }
+  .t-item{ position:relative; padding-bottom:30px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; left:-26px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--paper); border:2px solid var(--teal);
+    box-shadow:0 0 0 4px rgba(24,107,120,0.10);
+  }
+  .t-when{ font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--teal); margin-bottom:4px;}
+  .t-role{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.05rem;}
+  .t-desc{ color:var(--ink-soft); font-size:0.92rem; margin-top:6px; max-width:60ch;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{ border-bottom:none; }
+  .contact-grid{
+    display:flex; flex-wrap:wrap; gap:14px; margin-top:8px;
+  }
+  .contact-card{
+    flex:1; min-width:220px;
+    border:1px solid var(--line); background:var(--paper-raised);
+    border-radius:6px; padding:20px; text-decoration:none;
+    position:relative; overflow:hidden;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .contact-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    transform:scaleX(0); transform-origin:left; transition:transform .2s ease;
+  }
+  .contact-card:hover::before{ transform:scaleX(1); }
+  .contact-card:hover{
+    border-color:var(--navy); transform:translateY(-3px);
+    box-shadow:0 14px 28px -14px rgba(27,36,48,0.2);
+  }
+  .contact-card .label{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.06em;}
+  .contact-card .value{ font-family:'Space Grotesk',sans-serif; font-weight:600; margin-top:8px; font-size:1rem; word-break:break-word;}
+
+  footer{ padding:32px 0 48px; text-align:center; }
+  footer p{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--ink-soft); }
+  .reveal{
+    opacity:0; transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">B. Siddhu<span class="dot">.</span></div>
+    <div class="navlinks">
+      <a href="#skills" data-scroll="skills">Skills</a>
+      <a href="#projects" data-scroll="projects">Projects</a>
+      <a href="#experience" data-scroll="experience">Experience</a>
+      <a href="#contact" data-scroll="contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">OPEN TO AI/ML ENGINEER ROLES · HYDERABAD, INDIA</div>
+    <h1>I build systems that retrieve, reason, and respond.</h1>
+    <p class="hero-sub">
+      Banoth Siddhu — <b>AI/ML Engineer</b> specializing in retrieval-augmented generation, agentic
+      workflows, and applied ML, with models reaching <b>85% accuracy</b> in production. B.Tech CS
+      (AI/ML), KMIT. Recently an AI/ML Engineer intern at Datavalley.ai.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects" data-scroll="projects">View projects →</a>
+      <a class="btn btn-ghost" href="#contact" data-scroll="contact">Get in touch</a>
+    </div>
+
+    <div class="query-preview">
+      <div class="query-bar"><span class="prompt">query&gt;</span> "who has shipped agentic RAG systems end-to-end?"</div>
+      <div class="query-results">
+        <div class="query-row"><span>Restaurant Review Search System — Agentic RAG · ChromaDB · Streamlit</span><span class="score">0.94 match</span></div>
+        <div class="query-row"><span>Hotel Management System — LangChain agent · FastAPI · PostgreSQL</span><span class="score">0.89 match</span></div>
+        <div class="query-row"><span>Multi-Agent Research Assistant — LangGraph workflow (in progress)</span><span class="score">0.81 match</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="idx">01</span><h2>Stack</h2></div>
+    <p class="sec-lead">The layers I work across, from model to deployed interface.</p>
+    <div class="stack-grid">
+      <div class="stack-cell">
+        <span class="label">Languages</span>
+        <div class="items">Python · Java · SQL</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">Generative AI &amp; prompting</span>
+        <div class="items">Claude · GPT-4 · Gemini · few-shot / chain-of-thought / system prompts</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">LLM / NLP</span>
+        <div class="items">HuggingFace Transformers · DistilBERT · LangChain · LangGraph · Agentic AI</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">ML / DL frameworks</span>
+        <div class="items">PyTorch · TensorFlow · Scikit-learn · Pandas · NumPy</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">Retrieval &amp; databases</span>
+        <div class="items">FAISS · ChromaDB · Sentence Transformers · PostgreSQL · MySQL</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">Backend</span>
+        <div class="items">FastAPI · SQLAlchemy · REST APIs · Postman</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">Infra &amp; tools</span>
+        <div class="items">Docker · GCP · Git/GitHub · VS Code · Jupyter · Colab</div>
+      </div>
+      <div class="stack-cell">
+        <span class="label">Edge / robotics</span>
+        <div class="items">YOLOv8 · NVIDIA Jetson Nano · ROS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="idx">02</span><h2>Projects</h2></div>
+    <p class="sec-lead">Ranked the way a retriever would rank them — most representative of how I build, first.</p>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Restaurant Review Search System</div>
+        <div class="project-score">agentic RAG</div>
+      </div>
+      <p class="project-desc">
+        An agentic retrieval system over restaurant review data — embeds reviews with Sentence
+        Transformers, indexes them in ChromaDB, and lets an agent reason over retrieved passages
+        to answer natural-language questions, with metadata filtering by city, food type, and
+        rating. Deployed as an interactive Streamlit app, alongside a fine-tuned DistilBERT model
+        for real-time review sentiment classification, deployed on Hugging Face Spaces.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Agentic RAG</span><span class="tag">ChromaDB</span>
+        <span class="tag">Sentence Transformers</span><span class="tag">DistilBERT</span><span class="tag">Streamlit</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Hotel Management System + AI Agent</div>
+        <div class="project-score">full-stack + LLM</div>
+      </div>
+      <p class="project-desc">
+        A hotel management backend with an integrated conversational AI agent — FastAPI service
+        layer over PostgreSQL via SQLAlchemy, with a LangChain agent (running on Ollama / Qwen)
+        handling bookings and queries in natural language.
+      </p>
+      <div class="tag-row">
+        <span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span>
+        <span class="tag">LangChain</span><span class="tag">Ollama / Qwen</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Multi-Agent Research Assistant</div>
+        <div class="project-score">LangGraph</div>
+      </div>
+      <p class="project-desc">
+        A document question-answering and recommendation agent: PDFs are chunked and embedded
+        into FAISS/ChromaDB, and a LangGraph workflow routes each query through retrieval and
+        recommendation nodes — answers are grounded strictly in retrieved context.
+      </p>
+      <div class="tag-row">
+        <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">FAISS</span>
+      </div>
+      <div class="project-status">● currently building</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Edge Vision / Robotics</div>
+        <div class="project-score">computer vision</div>
+      </div>
+      <p class="project-desc">
+        Real-time object detection deployed to edge hardware — YOLOv8 running on an NVIDIA
+        Jetson Nano, integrated with ROS for robotics applications.
+      </p>
+      <div class="tag-row">
+        <span class="tag">YOLOv8</span><span class="tag">Jetson Nano</span><span class="tag">ROS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="idx">03</span><h2>Experience &amp; Education</h2></div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-when">NOV 2025 — APR 2026</div>
+        <div class="t-role">AI/ML Engineer Intern, Datavalley.ai — Hyderabad</div>
+        <div class="t-desc">
+          Built an agentic RAG pipeline for restaurant review search; fine-tuned and deployed
+          DistilBERT for sentiment classification; exposed model inference via FastAPI REST APIs;
+          trained and evaluated ML/DL models across Decision Trees, Random Forests, and
+          Transformer architectures, achieving 85% accuracy on predictive models.
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-when">SEP 2021 — MAY 2024</div>
+        <div class="t-role">B.Tech, Computer Science (AI/ML) — KMIT, Hyderabad</div>
+        <div class="t-desc">CGPA 7.3/10.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-when">JUL 2018 — MAY 2021</div>
+        <div class="t-role">Diploma, Computer Science — Sree Kavitha Engineering College, Khammam</div>
+        <div class="t-desc">CGPA 8.07/10.</div>
+      </div>
+    </div>
+
+    <div class="tag-row" style="margin-top:28px;">
+      <span class="tag">Datavalley AI-ML Professional Training Programme</span>
+      <span class="tag">ROS-based Voice Controlled Mobile Robotic Arm</span>
+      <span class="tag">Cloud Computing Certification</span>
+      <span class="tag">Python Certification</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="idx">04</span><h2>Contact</h2></div>
+    <p class="sec-lead">Based in Hyderabad, open to relocation. Reach out directly:</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://www.linkedin.com/in/banoth-siddhu-28b538249" target="_blank" rel="noopener">
+        <div class="label">LinkedIn</div>
+        <div class="value">/in/banoth-siddhu</div>
+      </a>
+      <a class="contact-card" href="https://github.com/siddharthnaik33" target="_blank" rel="noopener">
+        <div class="label">GitHub</div>
+        <div class="value">/siddharthnaik33</div>
+      </a>
+      <a class="contact-card" href="https://leetcode.com/u/siddhubanoth33/" target="_blank" rel="noopener">
+        <div class="label">LeetCode</div>
+        <div class="value">u/siddhubanoth33</div>
+      </a>
+      <a class="contact-card" href="mailto:siddhubanoth33@gmail.com">
+        <div class="label">Email</div>
+        <div class="value">siddhubanoth33@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+918179557300">
+        <div class="label">Phone</div>
+        <div class="value">+91 81795 57300</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Banoth Siddhu · Hyderabad, India</p>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-scroll]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.getAttribute('data-scroll'));
+      if (target) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+</script>
+</body>
+</html>
